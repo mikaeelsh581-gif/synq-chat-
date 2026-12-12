@@ -1,0 +1,24 @@
+[package]
+name = "synq-app"
+version = "0.2.0"
+description = "Synq — Monochrome 1-on-1 Chat, Live Presence, Auto-Gaming Status & Synced Plans"
+authors = ["Mikaeel"]
+edition = "2021"
+
+[lib]
+name = "synq_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+uuid = { version = "1", features = ["v4"] }
